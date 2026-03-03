@@ -1,0 +1,195 @@
+.section {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.container-shell {
+  width: min(100% - 2rem, 80rem);
+  margin-inline: auto;
+}
+
+.hero-kicker {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hero-headline {
+  text-wrap: balance;
+}
+
+.hero-copy {
+  text-wrap: pretty;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-segment {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+  flex: none;
+}
+
+.btn-neon {
+  background: var(--color-primary);
+  color: #041224;
+  border: 1px solid rgba(180, 241, 255, 0.45);
+  box-shadow: 0 0 18px rgba(102, 230, 255, 0.22);
+}
+
+.btn-neon:hover {
+  filter: brightness(1.08);
+}
+
+.btn-neon-ghost {
+  background: rgba(9, 17, 40, 0.58);
+  color: #eaf8ff;
+  border: 1px solid rgba(148, 214, 255, 0.5);
+}
+
+.btn-neon-ghost:hover {
+  border-color: rgba(148, 214, 255, 0.8);
+  background: rgba(9, 17, 40, 0.78);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== PERPETUAL HERO DECORATIONS ===== */
+
+@keyframes float-a {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  33% { transform: translateY(-18px) rotate(50deg); }
+  66% { transform: translateY(8px) rotate(40deg); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.15); }
+}
+@keyframes float-c {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-8px) translateX(4px); }
+  75% { transform: translateY(6px) translateX(-3px); }
+}
+.animate-float-a { animation: float-a 6s ease-in-out infinite; }
+.animate-float-b { animation: float-b 5s ease-in-out infinite 0.5s; }
+.animate-float-c { animation: float-c 7s ease-in-out infinite 1s; }
+
+@keyframes line-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(450%); }
+}
+@keyframes line-sweep-rev {
+  0% { transform: translateX(400%); }
+  100% { transform: translateX(-150%); }
+}
+.animate-line-sweep { animation: line-sweep 8s ease-in-out infinite; }
+.animate-line-sweep-rev { animation: line-sweep-rev 10s ease-in-out infinite 2s; }
+
+@keyframes pulse-grid {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.28; }
+}
+.animate-pulse-grid { animation: pulse-grid 4s ease-in-out infinite; }
+.animate-pulse-grid-delay { animation: pulse-grid 4s ease-in-out infinite 2s; }
+
+@keyframes rotate-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.animate-rotate-slow { animation: rotate-slow 45s linear infinite; }
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 rgba(102,230,255,0); }
+  50% { transform: translateY(6px); box-shadow: 0 0 18px rgba(102,230,255,0.25); }
+}
+.animate-scroll-bounce { animation: scroll-bounce 2s ease-in-out infinite; }
+
+/* ===== PLAY BUTTON PULSE (perpetual) ===== */
+
+@keyframes play-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+}
+.animate-play-pulse { animation: play-pulse 2.5s ease-in-out infinite; }
+
+/* ===== NAV LINK UNDERLINE SLIDE ===== */
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-primary);
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ===== SECTION REVEAL CLIP ===== */
+
+.reveal-clip {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+}
+.reveal-clip.is-visible {
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+}
+
+/* ===== TECH ORBIT 3D ROTATION ===== */
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.tech-orbit-container {
+  transform-style: preserve-3d;
+}
+
+.tech-orbit-tilt {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+.orbit-ring {
+  transform-style: preserve-3d;
+}
+
+.orbit-icon-inner {
+  transform-style: preserve-3d;
+}
+
+/* Pause orbit on hover for readability */
+.tech-orbit-container:hover .orbit-ring {
+  animation-play-state: paused;
+}
+.tech-orbit-container:hover .orbit-icon-inner {
+  animation-play-state: paused;
+}
+
+/* Radial gradient background utility */
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at center, var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to));
+}
